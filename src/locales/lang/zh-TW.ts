@@ -80,6 +80,11 @@ export default {
   tag: {
     close: '關閉',
   },
+  // 輪播（新組件族批次 1）
+  carousel: {
+    prev: '上一頁',
+    next: '下一頁',
+  },
   // 徽章
   badge: {
     other: '其他',
@@ -117,6 +122,8 @@ export default {
     label: '顏色選擇器',
     placeholder: '選擇顏色',
     inputLabel: '顏色值',
+    hue: '色相',
+    alpha: '透明度',
   },
   // 标签输入
   inputTag: {
@@ -287,8 +294,30 @@ export default {
   anchor: {
     label: '錨點導航',
   },
+  // 統計圖
+  chart: {
+    empty: '暫無資料',
+    ariaLabel: '統計圖',
+    loading: '載入中',
+  },
 
   // 無障礙文案（aria-label / 讀屏播報用，供各 UI 層經 t('ariaLabels.xxx') 取用）
+  // 滚动列表
+  list: {
+    finished: '沒有更多了',
+    error: '載入失敗，點擊重試',
+  },
+  pullRefresh: {
+    pulling: '下拉即可重新整理',
+    loosing: '放開即可重新整理',
+    loading: '正在重新整理…',
+    success: '重新整理成功',
+  },
+  ellipsis: {
+    expand: '展開',
+    collapse: '收起',
+  },
+
   ariaLabels: {
     close: '關閉',
     expand: '展開',
@@ -349,5 +378,10 @@ export default {
     hue: '色相',
     alpha: '透明度',
     removeTag: '移除標籤',
+    back: '返回',
+    announcement: '公告',
+    actionSheet: '動作面板',
+    barcode: '條碼',
+    tabbarItem: '第 {n} 項',
   },
 } as const;

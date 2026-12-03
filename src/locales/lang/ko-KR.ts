@@ -83,6 +83,11 @@ export default {
   tag: {
     close: '닫기',
   },
+  // 캐러셀
+  carousel: {
+    prev: '이전',
+    next: '다음',
+  },
   // 배지
   badge: {
     other: '기타',
@@ -120,6 +125,8 @@ export default {
     label: '색상 선택기',
     placeholder: '색상 선택',
     inputLabel: '색상 값',
+    hue: '색조',
+    alpha: '알파',
   },
   // 标签输入
   inputTag: {
@@ -290,8 +297,30 @@ export default {
   anchor: {
     label: '앵커 탐색',
   },
+  // 차트
+  chart: {
+    empty: '데이터 없음',
+    ariaLabel: '차트',
+    loading: '로딩 중',
+  },
 
   // 접근성 라벨 (aria-label / 화면 읽기용, 각 UI 레이어에서 t('ariaLabels.xxx')로 사용)
+  // 滚动列表
+  list: {
+    finished: '더 이상 항목이 없습니다',
+    error: '로드에 실패했습니다. 탭하여 재시도',
+  },
+  pullRefresh: {
+    pulling: '아래로 당겨 새로고침',
+    loosing: '놓으면 새로고침',
+    loading: '새로고침 중…',
+    success: '새로고침 완료',
+  },
+  ellipsis: {
+    expand: '더 보기',
+    collapse: '접기',
+  },
+
   ariaLabels: {
     close: '닫기',
     expand: '펼치기',
@@ -352,5 +381,10 @@ export default {
     hue: '색상',
     alpha: '불투명도',
     removeTag: '태그 제거',
+    back: '뒤로',
+    announcement: '공지',
+    actionSheet: '액션 시트',
+    barcode: '바코드',
+    tabbarItem: '항목 {n}',
   },
 } as const;

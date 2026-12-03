@@ -84,6 +84,11 @@ export default {
   tag: {
     close: 'Fermer',
   },
+  // Carrousel
+  carousel: {
+    prev: 'Précédent',
+    next: 'Suivant',
+  },
   // Badge
   badge: {
     other: 'Autres',
@@ -121,6 +126,8 @@ export default {
     label: 'Sélecteur de couleur',
     placeholder: 'Choisir une couleur',
     inputLabel: 'Valeur de couleur',
+    hue: 'Teinte',
+    alpha: 'Alpha',
   },
   // 标签输入
   inputTag: {
@@ -291,9 +298,31 @@ export default {
   anchor: {
     label: 'Navigation par ancres',
   },
+  // Graphique
+  chart: {
+    empty: 'Aucune donnée',
+    ariaLabel: 'Graphique',
+    loading: 'Chargement',
+  },
 
   // Textes d’accessibilité (aria-label / annonces des lecteurs d’écran,
   // utilisés par chaque couche UI via t('ariaLabels.xxx'))
+  // 滚动列表
+  list: {
+    finished: 'Aucun autre élément',
+    error: 'Échec du chargement, appuyez pour réessayer',
+  },
+  pullRefresh: {
+    pulling: 'Tirez vers le bas pour rafraîchir',
+    loosing: 'Relâchez pour rafraîchir',
+    loading: 'Actualisation…',
+    success: 'Actualisé',
+  },
+  ellipsis: {
+    expand: 'Déplier',
+    collapse: 'Replier',
+  },
+
   ariaLabels: {
     close: 'Fermer',
     expand: 'Déplier',
@@ -354,5 +383,10 @@ export default {
     hue: 'Teinte',
     alpha: 'Opacité',
     removeTag: "Supprimer l'étiquette",
+    back: 'Retour',
+    announcement: 'Annonce',
+    actionSheet: "Feuille d'actions",
+    barcode: 'Code-barres',
+    tabbarItem: 'Article {n}',
   },
 } as const;

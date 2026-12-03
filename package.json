@@ -1,7 +1,7 @@
 {
   "name": "@lh-ui/share",
   "type": "module",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "lh-ui 家族唯一的框架无关共享层：core 纯函数 / theme / constants / locales / types / utils / 组件样式源",
   "keywords": [
     "lh-ui",
@@ -39,6 +39,11 @@
       "import": "./es/core/index.js",
       "require": "./lib/core/index.js"
     },
+    "./core/action-sheet/*": {
+      "types": "./es/core/action-sheet/*.d.ts",
+      "import": "./es/core/action-sheet/*.js",
+      "require": "./lib/core/action-sheet/*.js"
+    },
     "./core/affix/*": {
       "types": "./es/core/affix/*.d.ts",
       "import": "./es/core/affix/*.js",
@@ -74,6 +79,11 @@
       "import": "./es/core/badge/*.js",
       "require": "./lib/core/badge/*.js"
     },
+    "./core/barcode/*": {
+      "types": "./es/core/barcode/*.d.ts",
+      "import": "./es/core/barcode/*.js",
+      "require": "./lib/core/barcode/*.js"
+    },
     "./core/breadcrumb/*": {
       "types": "./es/core/breadcrumb/*.d.ts",
       "import": "./es/core/breadcrumb/*.js",
@@ -94,15 +104,30 @@
       "import": "./es/core/card/*.js",
       "require": "./lib/core/card/*.js"
     },
+    "./core/carousel/*": {
+      "types": "./es/core/carousel/*.d.ts",
+      "import": "./es/core/carousel/*.js",
+      "require": "./lib/core/carousel/*.js"
+    },
     "./core/cascader/*": {
       "types": "./es/core/cascader/*.d.ts",
       "import": "./es/core/cascader/*.js",
       "require": "./lib/core/cascader/*.js"
     },
+    "./core/chart/*": {
+      "types": "./es/core/chart/*.d.ts",
+      "import": "./es/core/chart/*.js",
+      "require": "./lib/core/chart/*.js"
+    },
     "./core/checkbox/*": {
       "types": "./es/core/checkbox/*.d.ts",
       "import": "./es/core/checkbox/*.js",
       "require": "./lib/core/checkbox/*.js"
+    },
+    "./core/circle-progress/*": {
+      "types": "./es/core/circle-progress/*.d.ts",
+      "import": "./es/core/circle-progress/*.js",
+      "require": "./lib/core/circle-progress/*.js"
     },
     "./core/collapse/*": {
       "types": "./es/core/collapse/*.d.ts",
@@ -118,6 +143,11 @@
       "types": "./es/core/config/*.d.ts",
       "import": "./es/core/config/*.js",
       "require": "./lib/core/config/*.js"
+    },
+    "./core/countdown/*": {
+      "types": "./es/core/countdown/*.d.ts",
+      "import": "./es/core/countdown/*.js",
+      "require": "./lib/core/countdown/*.js"
     },
     "./core/date-picker/*": {
       "types": "./es/core/date-picker/*.d.ts",
@@ -149,10 +179,20 @@
       "import": "./es/core/dropdown/*.js",
       "require": "./lib/core/dropdown/*.js"
     },
+    "./core/ellipsis/*": {
+      "types": "./es/core/ellipsis/*.d.ts",
+      "import": "./es/core/ellipsis/*.js",
+      "require": "./lib/core/ellipsis/*.js"
+    },
     "./core/empty/*": {
       "types": "./es/core/empty/*.d.ts",
       "import": "./es/core/empty/*.js",
       "require": "./lib/core/empty/*.js"
+    },
+    "./core/floating-panel/*": {
+      "types": "./es/core/floating-panel/*.d.ts",
+      "import": "./es/core/floating-panel/*.js",
+      "require": "./lib/core/floating-panel/*.js"
     },
     "./core/form/*": {
       "types": "./es/core/form/*.d.ts",
@@ -164,6 +204,11 @@
       "import": "./es/core/grid/*.js",
       "require": "./lib/core/grid/*.js"
     },
+    "./core/highlight/*": {
+      "types": "./es/core/highlight/*.d.ts",
+      "import": "./es/core/highlight/*.js",
+      "require": "./lib/core/highlight/*.js"
+    },
     "./core/icon/*": {
       "types": "./es/core/icon/*.d.ts",
       "import": "./es/core/icon/*.js",
@@ -173,6 +218,16 @@
       "types": "./es/core/image/*.d.ts",
       "import": "./es/core/image/*.js",
       "require": "./lib/core/image/*.js"
+    },
+    "./core/image-preview/*": {
+      "types": "./es/core/image-preview/*.d.ts",
+      "import": "./es/core/image-preview/*.js",
+      "require": "./lib/core/image-preview/*.js"
+    },
+    "./core/index-bar/*": {
+      "types": "./es/core/index-bar/*.d.ts",
+      "import": "./es/core/index-bar/*.js",
+      "require": "./lib/core/index-bar/*.js"
     },
     "./core/input/*": {
       "types": "./es/core/input/*.d.ts",
@@ -194,6 +249,11 @@
       "import": "./es/core/link/*.js",
       "require": "./lib/core/link/*.js"
     },
+    "./core/list/*": {
+      "types": "./es/core/list/*.d.ts",
+      "import": "./es/core/list/*.js",
+      "require": "./lib/core/list/*.js"
+    },
     "./core/loading/*": {
       "types": "./es/core/loading/*.d.ts",
       "import": "./es/core/loading/*.js",
@@ -213,6 +273,16 @@
       "types": "./es/core/message/*.d.ts",
       "import": "./es/core/message/*.js",
       "require": "./lib/core/message/*.js"
+    },
+    "./core/navbar/*": {
+      "types": "./es/core/navbar/*.d.ts",
+      "import": "./es/core/navbar/*.js",
+      "require": "./lib/core/navbar/*.js"
+    },
+    "./core/notice-bar/*": {
+      "types": "./es/core/notice-bar/*.d.ts",
+      "import": "./es/core/notice-bar/*.js",
+      "require": "./lib/core/notice-bar/*.js"
     },
     "./core/notification/*": {
       "types": "./es/core/notification/*.d.ts",
@@ -239,6 +309,16 @@
       "import": "./es/core/progress/*.js",
       "require": "./lib/core/progress/*.js"
     },
+    "./core/pull-refresh/*": {
+      "types": "./es/core/pull-refresh/*.d.ts",
+      "import": "./es/core/pull-refresh/*.js",
+      "require": "./lib/core/pull-refresh/*.js"
+    },
+    "./core/qrcode/*": {
+      "types": "./es/core/qrcode/*.d.ts",
+      "import": "./es/core/qrcode/*.js",
+      "require": "./lib/core/qrcode/*.js"
+    },
     "./core/radio/*": {
       "types": "./es/core/radio/*.d.ts",
       "import": "./es/core/radio/*.js",
@@ -254,6 +334,11 @@
       "import": "./es/core/result/*.js",
       "require": "./lib/core/result/*.js"
     },
+    "./core/search/*": {
+      "types": "./es/core/search/*.d.ts",
+      "import": "./es/core/search/*.js",
+      "require": "./lib/core/search/*.js"
+    },
     "./core/segmented/*": {
       "types": "./es/core/segmented/*.d.ts",
       "import": "./es/core/segmented/*.js",
@@ -263,6 +348,11 @@
       "types": "./es/core/select/*.d.ts",
       "import": "./es/core/select/*.js",
       "require": "./lib/core/select/*.js"
+    },
+    "./core/signature/*": {
+      "types": "./es/core/signature/*.d.ts",
+      "import": "./es/core/signature/*.js",
+      "require": "./lib/core/signature/*.js"
     },
     "./core/skeleton/*": {
       "types": "./es/core/skeleton/*.d.ts",
@@ -298,6 +388,11 @@
       "types": "./es/core/switch/*.d.ts",
       "import": "./es/core/switch/*.js",
       "require": "./lib/core/switch/*.js"
+    },
+    "./core/tabbar/*": {
+      "types": "./es/core/tabbar/*.d.ts",
+      "import": "./es/core/tabbar/*.js",
+      "require": "./lib/core/tabbar/*.js"
     },
     "./core/table/*": {
       "types": "./es/core/table/*.d.ts",
@@ -353,6 +448,11 @@
       "types": "./es/core/virtual-list/*.d.ts",
       "import": "./es/core/virtual-list/*.js",
       "require": "./lib/core/virtual-list/*.js"
+    },
+    "./core/watermark/*": {
+      "types": "./es/core/watermark/*.d.ts",
+      "import": "./es/core/watermark/*.js",
+      "require": "./lib/core/watermark/*.js"
     },
     "./core/*": {
       "types": "./es/core/*/index.d.ts",

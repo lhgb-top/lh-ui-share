@@ -40,7 +40,6 @@ function write(file, content) {
 function stripRuleBlock(css, selector) {
   let out = css
   let searchFrom = 0
-  // eslint-disable-next-line no-constant-condition
   while (true) {
     const at = out.indexOf(selector, searchFrom)
     if (at < 0) break

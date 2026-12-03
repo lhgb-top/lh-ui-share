@@ -1,0 +1,70 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 下拉刷新样式 — 檐下引泉
+// ==============================
+
+$lh-pull-refresh-text-color: var(--lh-text-secondary, #8A8A8A) !default;
+$lh-pull-refresh-primary-color: var(--lh-primary-color, #2B4C7C) !default;
+
+.lh-pull-refresh {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  // 滚动载体（三小程序端自渲染 scroll-view；web 端无此节点）
+  &__scroll {
+    display: block;
+    width: 100%;
+  }
+
+  // 头部提示区：绝对定位于内容上方，下拉位移驱动可见高度
+  &__head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--lh-pull-refresh-head-height, 50px);
+    color: $lh-pull-refresh-text-color;
+    font-size: var(--lh-font-size-sm, 12px);
+    overflow: hidden;
+  }
+
+  &__text {
+    // 纯文本节点承继头部样式（三小程序端 text 段）
+    color: inherit;
+    font-size: inherit;
+  }
+
+  // 内容区：下拉位移平移（loading 态吸附头部高度）；拖拽中（pulling/loosing）
+  // 禁用过渡跟手，释放后过渡回弹 / 吸附
+  &__content {
+    position: relative;
+    width: 100%;
+    transition: transform var(--lh-transition-base, 0.2s) ease;
+  }
+
+  &__head {
+    transition: height var(--lh-transition-base, 0.2s) ease;
+  }
+
+  &--pulling &__content,
+  &--pulling &__head,
+  &--loosing &__content,
+  &--loosing &__head {
+    transition: none;
+  }
+
+  // 刷新中：主色文案 + spinner 父容器居中
+  &--loading &__head {
+    color: $lh-pull-refresh-primary-color;
+  }
+
+  // 成功提示：主色文案
+  &--success &__head {
+    color: $lh-pull-refresh-primary-color;
+  }
+}

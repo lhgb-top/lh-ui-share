@@ -1,0 +1,67 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 文本省略样式 — 截霞藏锋
+// ==============================
+
+$lh-ellipsis-color: var(--lh-text-primary, #1D2129) !default;
+$lh-ellipsis-action-color: var(--lh-primary-color, #2B4C7C) !default;
+
+.lh-ellipsis {
+  position: relative;
+  display: block;
+  width: 100%;
+  color: $lh-ellipsis-color;
+  font-size: var(--lh-font-size-base, 14px);
+  line-height: 1.5;
+
+  // 折叠文本载体：end 位置走 -webkit-line-clamp（行数由 CSS 变量驱动）
+  &__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--lh-ellipsis-rows, 1);
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  // middle 位置：单行 JS 截断，line-clamp 不生效（不设 CSS 变量）
+  &--middle &__text {
+    display: inline;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // 展开态：取消行数限制
+  &--expanded &__text {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+
+  // 展开 / 收起 action
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    color: $lh-ellipsis-action-color;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    font-size: var(--lh-ellipsis-action-font-size, 12px);
+    line-height: 1.5;
+    white-space: nowrap;
+
+    &:active {
+      opacity: var(--lh-active-opacity, 0.7);
+    }
+  }
+
+  // action 内联跟随文本（end 位置默认独立块级，middle 位置内联）
+  &--middle &__action {
+    display: inline;
+    margin-left: 2px;
+  }
+}

@@ -82,6 +82,11 @@ export default {
   tag: {
     close: 'Cerrar',
   },
+  // Carrusel
+  carousel: {
+    prev: 'Anterior',
+    next: 'Siguiente',
+  },
   // Insignia
   badge: {
     other: 'Otros',
@@ -119,6 +124,8 @@ export default {
     label: 'Selector de color',
     placeholder: 'Seleccionar color',
     inputLabel: 'Valor del color',
+    hue: 'Tono',
+    alpha: 'Alfa',
   },
   // 标签输入
   inputTag: {
@@ -289,9 +296,31 @@ export default {
   anchor: {
     label: 'Navegación de anclas',
   },
+  // Gráfico
+  chart: {
+    empty: 'Sin datos',
+    ariaLabel: 'Gráfico',
+    loading: 'Cargando',
+  },
 
   // Textos de accesibilidad (aria-label / anuncios de lectores de pantalla,
   // para que cada capa de UI los use mediante t('ariaLabels.xxx'))
+  // 滚动列表
+  list: {
+    finished: 'No hay más elementos',
+    error: 'Error al cargar, toca para reintentar',
+  },
+  pullRefresh: {
+    pulling: 'Desliza hacia abajo para actualizar',
+    loosing: 'Suelta para actualizar',
+    loading: 'Actualizando…',
+    success: 'Actualizado',
+  },
+  ellipsis: {
+    expand: 'Expandir',
+    collapse: 'Contraer',
+  },
+
   ariaLabels: {
     close: 'Cerrar',
     expand: 'Expandir',
@@ -352,5 +381,10 @@ export default {
     hue: 'Tono',
     alpha: 'Opacidad',
     removeTag: 'Eliminar etiqueta',
+    back: 'Volver',
+    announcement: 'Anuncio',
+    actionSheet: 'Hoja de acciones',
+    barcode: 'Código de barras',
+    tabbarItem: 'Artículo {n}',
   },
 } as const;

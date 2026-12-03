@@ -1,0 +1,59 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 公告栏样式 — 通报鱼贯
+// 溢出隐藏 + 文案 nowrap；滚动由渲染层驱动（web animation / MP setData），
+// __content 携带动画位移；不滚动时静态居左。
+// ==============================
+
+.lh-notice-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--lh-notice-bar-height, 36px);
+  padding: 0 var(--lh-spacing-md, 16px);
+  background-color: var(--lh-notice-bar-bg, var(--lh-warning-color-light, #FDF6EC));
+  color: var(--lh-notice-bar-color, var(--lh-warning-color-dark, #B8813B));
+  font-size: var(--lh-notice-bar-font-size, var(--lh-font-size-base, 14px));
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lh-notice-bar__icon {
+  flex: 0 0 auto;
+  margin-right: var(--lh-spacing-xs, 4px);
+  font-size: var(--lh-notice-bar-icon-size, 16px);
+  line-height: 1;
+}
+
+.lh-notice-bar__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--lh-notice-bar-line-height, 20px);
+  overflow: hidden;
+}
+
+.lh-notice-bar__content {
+  display: inline-block;
+  height: 100%;
+  white-space: nowrap;
+  line-height: var(--lh-notice-bar-line-height, 20px);
+  will-change: transform;
+}
+
+.lh-notice-bar__close {
+  flex: 0 0 auto;
+  margin-left: var(--lh-spacing-xs, 4px);
+  border: none;
+  background: transparent;
+  padding: 0 var(--lh-spacing-xs, 4px);
+  color: inherit;
+  font-size: var(--lh-notice-bar-close-size, 16px);
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--lh-primary-color, #2B4C7C);
+    outline-offset: 2px;
+  }
+}

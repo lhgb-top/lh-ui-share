@@ -151,7 +151,7 @@ function main() {
   for (const name of componentDirs) classes[name] = extractClasses(name);
 
   // 数量断言：与既有审计口径不符即失败，避免数据静默漂移
-  const expect = { light: 190, dark: 118, scssVars: 188, icons: 37, components: 58 };
+  const expect = { light: 207, dark: 134, scssVars: 205, icons: 37, components: 85 };
   if (light.length !== expect.light) fail(`明色令牌 ${light.length} ≠ ${expect.light}`);
   if (dark.length !== expect.dark) fail(`暗色令牌 ${dark.length} ≠ ${expect.dark}`);
   if (scssVars.length !== expect.scssVars) fail(`SCSS 变量 ${scssVars.length} ≠ ${expect.scssVars}`);

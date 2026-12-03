@@ -1,0 +1,130 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 图片预览样式 — 悬影鉴图
+// ==============================
+
+.lh-image-preview {
+  position: fixed;
+  inset: 0;
+  z-index: var(--lh-image-viewer-z-index, 2000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--lh-transition-duration-base, 0.2s) ease,
+    visibility 0s linear var(--lh-transition-duration-base, 0.2s);
+
+  // 可见态
+  &--visible {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity var(--lh-transition-duration-base, 0.2s) ease,
+      visibility 0s;
+  }
+
+  // 遮罩（点击关闭）
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+
+  // 图片载体（手势作用域）
+  &__wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  // 图片本体：平移 / 缩放由 transform 承载（transition 由滑动态控制）
+  &__image {
+    max-width: 90%;
+    max-height: 90%;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  // 下标指示（「1 / 5」）
+  &__index {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 12px;
+    border-radius: var(--lh-border-radius-base, 4px);
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-size: var(--lh-font-size-base, 14px);
+    line-height: 1.5;
+    pointer-events: none;
+  }
+
+  // 关闭按钮（桌面端，右上角）
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-size: 18px;
+    cursor: pointer;
+
+    &:active {
+      opacity: var(--lh-active-opacity, 0.7);
+    }
+  }
+
+  // 桌面端翻页按钮
+  &__nav {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-size: 18px;
+    cursor: pointer;
+
+    &:active {
+      opacity: var(--lh-active-opacity, 0.7);
+    }
+
+    &--prev {
+      left: 16px;
+      transform: translateY(-50%);
+    }
+
+    &--next {
+      right: 16px;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+// 窄屏隐藏桌面翻页按钮（手势翻页接管）
+@media (max-width: 768px) {
+  .lh-image-preview__nav {
+    display: none;
+  }
+}

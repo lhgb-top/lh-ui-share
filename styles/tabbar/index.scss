@@ -1,0 +1,107 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 底部标签栏样式 — 步矶分津
+// 固定形态 z-index 1050：高于 navbar（1000），低于 floating-panel（1100）
+// 与弹层栈（modal-backdrop 起）。
+// ==============================
+
+$lh-tabbar-height: 50px;
+
+.lh-tabbar {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: $lh-tabbar-height;
+  background-color: var(--lh-tabbar-bg, var(--lh-bg-color, #FFFFFF));
+  box-sizing: border-box;
+
+  &--fixed {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--lh-tabbar-z-index, 1050);
+  }
+
+  &--fixed.lh-tabbar--safe-area {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+.lh-tabbar__placeholder {
+  width: 100%;
+  height: $lh-tabbar-height;
+  box-sizing: border-box;
+}
+
+.lh-tabbar__item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--lh-tabbar-color, var(--lh-text-regular, #5A5A5A));
+  font-size: var(--lh-tabbar-font-size, var(--lh-font-size-sm, 12px));
+  cursor: pointer;
+
+  &--active {
+    color: var(--lh-tabbar-active-color, var(--lh-primary-color, #2B4C7C));
+  }
+
+  &--disabled {
+    color: var(--lh-tabbar-disabled-color, var(--lh-text-color-disabled, #B9BDC5));
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lh-primary-color, #2B4C7C);
+    outline-offset: -2px;
+  }
+}
+
+.lh-tabbar__icon {
+  position: relative;
+  font-size: var(--lh-tabbar-icon-size, 22px);
+  line-height: 1;
+}
+
+.lh-tabbar__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lh-tabbar__badge {
+  position: absolute;
+  top: calc(var(--lh-tabbar-badge-offset, -2px));
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 16px;
+  padding: 0 var(--lh-spacing-xs, 4px);
+  border-radius: var(--lh-tabbar-badge-radius, 8px);
+  background-color: var(--lh-tabbar-badge-bg, var(--lh-danger-color, #C45656));
+  color: var(--lh-tabbar-badge-color, var(--lh-color-on-primary, #FFF));
+  font-size: var(--lh-tabbar-badge-font-size, 10px);
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lh-tabbar__dot {
+  position: absolute;
+  top: calc(var(--lh-tabbar-badge-offset, 0px));
+  left: 50%;
+  transform: translateX(4px);
+  width: var(--lh-tabbar-dot-size, 8px);
+  height: var(--lh-tabbar-dot-size, 8px);
+  border-radius: 50%;
+  background-color: var(--lh-tabbar-badge-bg, var(--lh-danger-color, #C45656));
+}

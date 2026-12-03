@@ -1,0 +1,73 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 水印样式 — 叠纸浮纹
+// ==============================
+
+.lh-watermark {
+  position: relative;
+  display: block;
+  width: 100%;
+
+  // 水印层：覆盖受保护内容之上，不阻断交互、不可选中
+  &__layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--lh-z-index-normal, 100);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    // 平铺参数与不透明度由内联样式注入（core 纯函数换算）
+  }
+
+  // 全屏覆盖：fixed 定位铺满视口
+  &--fullscreen &__layer {
+    position: fixed;
+  }
+
+  // 关闭：不渲染水印层（显示由 v-if / a:if 同步控制，本类作兜底）
+  &--disabled &__layer {
+    display: none;
+  }
+
+  // CSS 网格平铺形态（uniapp 端统一降级：无 canvas tile，平台差异登记）
+  &__cells {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  &__cell {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(var(--lh-watermark-rotate, -22deg));
+    transform-origin: center;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  &__cell-text {
+    color: var(--lh-watermark-color, var(--lh-text-primary, #1D2129));
+    font-size: var(--lh-watermark-font-size, 14px);
+    line-height: 1.5;
+    text-align: center;
+    white-space: pre-line;
+  }
+
+  &__cell-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

@@ -1,0 +1,57 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 进度环样式 — 环佩叮咚
+// ==============================
+
+$lh-circle-track-color: var(--lh-bg-color-disabled, #EDE8E0) !default;
+$lh-circle-arc-color: var(--lh-primary-color, #2B4C7C) !default;
+$lh-circle-text-color: var(--lh-text-primary, #1D2129) !default;
+
+.lh-circle-progress {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+
+  &__svg {
+    display: block;
+    // 起笔角由消费端内联 transform 承载（rotate + 逆时针 scaleX(-1)）
+  }
+
+  // 轨道圆（底层灰圈）
+  &__track {
+    stroke: $lh-circle-track-color;
+    fill: none;
+  }
+
+  // 进度弧（上层彩圈；dasharray 由 CSS 变量驱动，启用过渡动画）
+  &__arc {
+    stroke: $lh-circle-arc-color;
+    fill: none;
+    stroke-linecap: round;
+    transition:
+      stroke-dasharray var(--lh-transition-duration-slow, 0.4s)
+        var(--lh-transition-function-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)),
+      stroke var(--lh-transition-duration-slow, 0.4s)
+        var(--lh-transition-function-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+
+  // 环内文案（绝对定位于环中心）
+  &__text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $lh-circle-text-color;
+    font-size: var(--lh-circle-progress-font-size, 14px);
+    font-weight: var(--lh-font-weight-semibold, 600);
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  // 无文案修饰
+  &--no-text &__text {
+    display: none;
+  }
+}

@@ -1,0 +1,32 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 条形码样式 — 码墨成纹
+// 条纹模块的 SVG / canvas 绘制由各端组件承载；本文件只管容器与可读文字。
+// ==============================
+
+.lh-barcode {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lh-spacing-xs, 4px);
+  background-color: var(--lh-barcode-bg, var(--lh-bg-color, #FFFFFF));
+  padding: var(--lh-spacing-sm, 8px);
+  box-sizing: border-box;
+}
+
+.lh-barcode__svg {
+  display: block;
+}
+
+.lh-barcode__canvas {
+  display: block;
+}
+
+.lh-barcode__text {
+  font-family: var(--lh-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--lh-barcode-text-font-size, var(--lh-font-size-sm, 12px));
+  color: var(--lh-barcode-text-color, var(--lh-text-primary, #1F1F1F));
+  letter-spacing: var(--lh-barcode-text-spacing, 1px);
+  line-height: 1.4;
+}

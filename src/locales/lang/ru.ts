@@ -81,6 +81,11 @@ export default {
   tag: {
     close: 'Закрыть',
   },
+  // Карусель
+  carousel: {
+    prev: 'Назад',
+    next: 'Вперёд',
+  },
   // Бейдж
   badge: {
     other: 'Прочее',
@@ -118,6 +123,8 @@ export default {
     label: 'Выбор цвета',
     placeholder: 'Выберите цвет',
     inputLabel: 'Значение цвета',
+    hue: 'Тон',
+    alpha: 'Альфа',
   },
   // 标签输入
   inputTag: {
@@ -288,8 +295,30 @@ export default {
   anchor: {
     label: 'Якорная навигация',
   },
+  // Диаграмма
+  chart: {
+    empty: 'Нет данных',
+    ariaLabel: 'Диаграмма',
+    loading: 'Загрузка',
+  },
 
   // Тексты доступности (aria-label / объявление скринридера, используются слоями UI через t('ariaLabels.xxx'))
+  // 滚动列表
+  list: {
+    finished: 'Больше ничего нет',
+    error: 'Не удалось загрузить, нажмите для повтора',
+  },
+  pullRefresh: {
+    pulling: 'Потяните вниз, чтобы обновить',
+    loosing: 'Отпустите, чтобы обновить',
+    loading: 'Обновление…',
+    success: 'Обновлено',
+  },
+  ellipsis: {
+    expand: 'Развернуть',
+    collapse: 'Свернуть',
+  },
+
   ariaLabels: {
     close: 'Закрыть',
     expand: 'Развернуть',
@@ -350,5 +379,10 @@ export default {
     hue: 'Оттенок',
     alpha: 'Прозрачность',
     removeTag: 'Удалить тег',
+    back: 'Назад',
+    announcement: 'Объявление',
+    actionSheet: 'Панель действий',
+    barcode: 'Штрих-код',
+    tabbarItem: 'Элемент {n}',
   },
 } as const;

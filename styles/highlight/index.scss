@@ -1,0 +1,28 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 文本高亮样式 — 点睛之笔
+// ==============================
+
+$lh-highlight-color: var(--lh-text-primary, #1D2129) !default;
+$lh-highlight-mark-color: var(--lh-warning-color, #B87800) !default;
+
+.lh-highlight {
+  display: block;
+  width: 100%;
+  color: $lh-highlight-color;
+  font-size: var(--lh-font-size-base, 14px);
+  line-height: 1.5;
+
+  // 命中关键词标记：沿用浏览器 mark 语义 + 家族令牌取色
+  &__mark {
+    color: $lh-highlight-mark-color;
+    background-color: transparent;
+    font-weight: var(--lh-font-weight-semibold, 600);
+  }
+
+  // 整段无命中：不加修饰（--plain），保持纯文本视觉
+  &--plain {
+    // 无额外样式：占位修饰，供使用方区分「无命中」态
+  }
+}

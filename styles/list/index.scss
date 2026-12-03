@@ -1,0 +1,54 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 滚动列表样式 — 檐下卷轴
+// ==============================
+
+.lh-list {
+  position: relative;
+  width: 100%;
+
+  // 三小程序端自渲染 scroll-view 的载体（web 端监听外部滚动容器，无此两节点）
+  &__scroll {
+    display: block;
+    width: 100%;
+  }
+
+  &__content {
+    width: 100%;
+  }
+
+  // 底部状态区：loading 指示 / finished 文案 / error 重试三态共用一行
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--lh-spacing-xs, 4px);
+    padding: var(--lh-spacing-md, 12px) 0;
+    color: var(--lh-text-secondary, #8A8A8A);
+    font-size: var(--lh-font-size-sm, 12px);
+  }
+
+  &__error {
+    color: var(--lh-danger-color, #C0392B);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__empty {
+    padding: var(--lh-spacing-lg, 16px) 0;
+    color: var(--lh-text-secondary, #8A8A8A);
+    font-size: var(--lh-font-size-sm, 12px);
+    text-align: center;
+  }
+}
+
+/* 键盘焦点环：统一由 theme/common/a11y.scss 的 focus-ring 令牌驱动 */
+@include focus-ring('.lh-list__error');

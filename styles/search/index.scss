@@ -1,0 +1,134 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 搜索框样式 — 檐下寻踪
+// ==============================
+
+$lh-search-text-color: var(--lh-text-primary, #2C2C2C) !default;
+$lh-search-placeholder-color: var(--lh-text-placeholder, #B0B0B0) !default;
+$lh-search-border-color: var(--lh-border-color-base, #D8D3CC) !default;
+$lh-search-hover-border-color: var(--lh-primary-color, #2B4C7C) !default;
+$lh-search-bg-color: var(--lh-bg-color, #FAF6F0) !default;
+$lh-search-disabled-color: var(--lh-text-disabled, #C8C8C8) !default;
+$lh-search-disabled-bg-color: var(--lh-bg-color-disabled, #EDE8E0) !default;
+$lh-search-disabled-border-color: var(--lh-border-color-light, #E5E0D8) !default;
+
+.lh-search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--lh-spacing-xs, 4px);
+  width: 100%;
+  height: var(--lh-control-height-medium, 32px);
+  padding: 0 var(--lh-spacing-md, 12px);
+  font-family: var(--lh-font-family, 'Noto Serif SC', 'STSong', 'SimSun', 'Source Han Serif SC', 'PingFang SC', 'Microsoft YaHei', serif);
+  font-size: var(--lh-font-size-base, 14px);
+  color: $lh-search-text-color;
+  background-color: $lh-search-bg-color;
+  border: 1px solid $lh-search-border-color;
+  border-radius: var(--lh-border-radius-round, 999px);
+  transition: border-color var(--lh-transition-base, 0.2s) ease;
+
+  &:hover {
+    border-color: $lh-search-hover-border-color;
+  }
+
+  &--square {
+    border-radius: var(--lh-border-radius-base, 8px);
+  }
+
+  &--focused {
+    border-color: $lh-search-hover-border-color;
+  }
+
+  &--disabled {
+    color: $lh-search-disabled-color;
+    background-color: $lh-search-disabled-bg-color;
+    border-color: $lh-search-disabled-border-color;
+    cursor: not-allowed;
+
+    &:hover {
+      border-color: $lh-search-disabled-border-color;
+    }
+
+    .lh-search__input {
+      cursor: not-allowed;
+    }
+  }
+
+  &--readonly {
+    .lh-search__input {
+      cursor: default;
+    }
+  }
+}
+
+// 前缀区（默认搜索图标；slot="prefix" 可替换）
+.lh-search__prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--lh-text-secondary, #8A8A8A);
+  font-size: var(--lh-font-size-base, 14px);
+}
+
+// 原生输入：透明无框撑满，修饰类由根承载（复用 input 的 focus / disabled 口径）
+.lh-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: $lh-search-placeholder-color;
+  }
+}
+
+// 清除按钮（复用 input 的 __clear 视觉口径）
+.lh-search__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  color: var(--lh-text-secondary, #8A8A8A);
+  font-size: var(--lh-font-size-base, 14px);
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--lh-text-primary, #2C2C2C);
+  }
+}
+
+// 取消按钮（cancelText 传入才渲染）
+.lh-search__action {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0;
+  color: var(--lh-primary-color, #2B4C7C);
+  font-size: var(--lh-font-size-base, 14px);
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+/* 键盘焦点环：统一由 theme/common/a11y.scss 的 focus-ring 令牌驱动 */
+@include focus-ring('.lh-search__clear');
+@include focus-ring('.lh-search__action');

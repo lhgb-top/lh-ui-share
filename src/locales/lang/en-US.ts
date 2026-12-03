@@ -77,6 +77,11 @@ export default {
   tag: {
     close: 'Close',
   },
+  // Carousel
+  carousel: {
+    prev: 'Previous',
+    next: 'Next',
+  },
   // Badge
   badge: {
     other: 'Others',
@@ -114,6 +119,8 @@ export default {
     label: 'Color picker',
     placeholder: 'Select color',
     inputLabel: 'Color value',
+    hue: 'Hue',
+    alpha: 'Alpha',
   },
   // 标签输入
   inputTag: {
@@ -284,8 +291,30 @@ export default {
   anchor: {
     label: 'Anchor navigation',
   },
+  // Chart
+  chart: {
+    empty: 'No data',
+    ariaLabel: 'Chart',
+    loading: 'Loading',
+  },
 
   // Accessibility labels (aria-label / screen reader announcements)
+  // 滚动列表
+  list: {
+    finished: 'No more items',
+    error: 'Failed to load, tap to retry',
+  },
+  pullRefresh: {
+    pulling: 'Pull down to refresh',
+    loosing: 'Release to refresh',
+    loading: 'Refreshing…',
+    success: 'Refreshed',
+  },
+  ellipsis: {
+    expand: 'Expand',
+    collapse: 'Collapse',
+  },
+
   ariaLabels: {
     close: 'Close',
     expand: 'Expand',
@@ -346,5 +375,10 @@ export default {
     hue: 'Hue',
     alpha: 'Opacity',
     removeTag: 'Remove tag',
+    back: 'Back',
+    announcement: 'Announcement',
+    actionSheet: 'Action sheet',
+    barcode: 'Barcode',
+    tabbarItem: 'Item {n}',
   },
 } as const;

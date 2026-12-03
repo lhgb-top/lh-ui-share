@@ -138,6 +138,9 @@
   --lh-timeline-timestamp: var(--lh-text-secondary); /* no-fallback */
   --lh-collapse-border: #302B28;
   --lh-segmented-bg: #242018;
+  --lh-index-bar-anchor-bg: #2A2620;
+  --lh-index-bar-anchor-active-bg: #3A352D;
+  --lh-index-bar-mask: rgba(0, 0, 0, 0.8);
 
   // Wave F
   --lh-menu-bg: #242018;
@@ -186,6 +189,21 @@
 
   // Image viewer：遮罩本就是深黑，暗色下保持深黑并允许单独定制
   --lh-image-viewer-mask: rgba(0, 0, 0, 80%);
+
+  // Wave G：Chart 统计图（分类色板整体提亮，保证暗底对比度）
+  --lh-chart-series-1: #7FA8D9;
+  --lh-chart-series-2: #8FBF8E;
+  --lh-chart-series-3: #D9BC7E;
+  --lh-chart-series-4: #D96A63;
+  --lh-chart-series-5: #A68FC7;
+  --lh-chart-series-6: #8FB4C4;
+  --lh-chart-grid-color: #332D28;
+  --lh-chart-axis-color: var(--lh-text-secondary); /* no-fallback */
+  --lh-chart-tooltip-bg: #2A2420;
+  --lh-chart-tooltip-border: #3A3530;
+  --lh-chart-tooltip-text: #E8E0D8;
+  --lh-chart-legend-color: var(--lh-text-regular); /* no-fallback */
+  --lh-chart-empty-color: var(--lh-text-secondary); /* no-fallback */
 
   // 无障碍：深色主题焦点环提亮，保证对比度
   --lh-focus-color: #7FA6D9;

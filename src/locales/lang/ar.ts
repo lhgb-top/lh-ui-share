@@ -82,6 +82,11 @@ export default {
   tag: {
     close: 'إغلاق',
   },
+  // العرض الدوار
+  carousel: {
+    prev: 'السابق',
+    next: 'التالي',
+  },
   // الشارة
   badge: {
     other: 'أخرى',
@@ -119,6 +124,8 @@ export default {
     label: 'منتقي الألوان',
     placeholder: 'اختر اللون',
     inputLabel: 'قيمة اللون',
+    hue: 'تدرج',
+    alpha: 'ألفا',
   },
   // 标签输入
   inputTag: {
@@ -289,8 +296,30 @@ export default {
   anchor: {
     label: 'تنقل الارتساء',
   },
+  // المخطط
+  chart: {
+    empty: 'لا توجد بيانات',
+    ariaLabel: 'مخطط',
+    loading: 'جارٍ التحميل',
+  },
 
   // نصوص إمكانية الوصول (aria-label / إعلانات قارئ الشاشة، تستخدمها طبقات UI عبر t('ariaLabels.xxx'))
+  // 滚动列表
+  list: {
+    finished: 'لا توجد عناصر أخرى',
+    error: 'فشل التحميل، انقر لإعادة المحاولة',
+  },
+  pullRefresh: {
+    pulling: 'اسحب للأسفل للتحديث',
+    loosing: 'اترك للتحديث',
+    loading: 'جارٍ التحديث…',
+    success: 'تم التحديث',
+  },
+  ellipsis: {
+    expand: 'توسيع',
+    collapse: 'طي',
+  },
+
   ariaLabels: {
     close: 'إغلاق',
     expand: 'توسيع',
@@ -351,5 +380,10 @@ export default {
     hue: 'تدرج اللون',
     alpha: 'التعتيم',
     removeTag: 'إزالة الوسم',
+    back: 'رجوع',
+    announcement: 'إعلان',
+    actionSheet: 'ورقة الإجراءات',
+    barcode: 'باركود',
+    tabbarItem: 'عنصر {n}',
   },
 } as const;

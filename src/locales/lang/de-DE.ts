@@ -83,6 +83,11 @@ export default {
   tag: {
     close: 'Schließen',
   },
+  // Karussell
+  carousel: {
+    prev: 'Zurück',
+    next: 'Weiter',
+  },
   // Badge
   badge: {
     other: 'Sonstige',
@@ -120,6 +125,8 @@ export default {
     label: 'Farbauswahl',
     placeholder: 'Farbe auswählen',
     inputLabel: 'Farbwert',
+    hue: 'Farbton',
+    alpha: 'Alpha',
   },
   // 标签输入
   inputTag: {
@@ -290,8 +297,30 @@ export default {
   anchor: {
     label: 'Anker-Navigation',
   },
+  // Diagramm
+  chart: {
+    empty: 'Keine Daten',
+    ariaLabel: 'Diagramm',
+    loading: 'Laden',
+  },
 
   // Barrierefreiheitstexte (aria-label / Bildschirmlese-Ansagen, für die UI-Schichten über t('ariaLabels.xxx'))
+  // 滚动列表
+  list: {
+    finished: 'Keine weiteren Elemente',
+    error: 'Laden fehlgeschlagen, zum Wiederholen tippen',
+  },
+  pullRefresh: {
+    pulling: 'Zum Aktualisieren nach unten ziehen',
+    loosing: 'Loslassen zum Aktualisieren',
+    loading: 'Wird aktualisiert…',
+    success: 'Aktualisiert',
+  },
+  ellipsis: {
+    expand: 'Ausklappen',
+    collapse: 'Einklappen',
+  },
+
   ariaLabels: {
     close: 'Schließen',
     expand: 'Ausklappen',
@@ -352,5 +381,10 @@ export default {
     hue: 'Farbton',
     alpha: 'Deckkraft',
     removeTag: 'Tag entfernen',
+    back: 'Zurück',
+    announcement: 'Ankündigung',
+    actionSheet: 'Aktionsblatt',
+    barcode: 'Strichcode',
+    tabbarItem: 'Element {n}',
   },
 } as const;

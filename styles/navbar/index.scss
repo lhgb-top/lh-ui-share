@@ -1,0 +1,96 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 顶部导航栏样式 — 导骢引路
+// 高度对齐原生血脉 navbar 令牌（44px）；fixed 形态走 z-index 1000，
+// 低于 floating-panel（1100）与弹层栈（modal-backdrop 起）。
+// ==============================
+
+$lh-navbar-height: 44px;
+
+.lh-navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: $lh-navbar-height;
+  padding: 0 var(--lh-navbar-padding-x, var(--lh-spacing-md, 16px));
+  background-color: var(--lh-navbar-bg, var(--lh-bg-color, #FFFFFF));
+  box-sizing: border-box;
+
+  &--fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--lh-navbar-z-index, 1000);
+  }
+
+  &--borderless {
+    border-bottom: none;
+  }
+
+  &:not(&--borderless) {
+    border-bottom: 1px solid var(--lh-navbar-border, var(--lh-border-color-base, #C9CDD4));
+  }
+}
+
+.lh-navbar__placeholder {
+  width: 100%;
+  height: $lh-navbar-height;
+  box-sizing: border-box;
+}
+
+.lh-navbar__left,
+.lh-navbar__right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--lh-spacing-xs, 4px);
+}
+
+.lh-navbar__left {
+  justify-content: flex-start;
+}
+
+.lh-navbar__right {
+  justify-content: flex-end;
+}
+
+.lh-navbar__title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: var(--lh-navbar-title-font-size, var(--lh-font-size-medium, 16px));
+  font-weight: var(--lh-font-weight-medium, 500);
+  color: var(--lh-navbar-title-color, var(--lh-text-primary, #1F1F1F));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lh-navbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lh-spacing-xs, 4px);
+  padding: 0 var(--lh-spacing-xs, 4px);
+  border: none;
+  background: transparent;
+  font-size: var(--lh-navbar-action-font-size, var(--lh-font-size-base, 14px));
+  color: var(--lh-navbar-action-color, var(--lh-text-regular, #5A5A5A));
+  cursor: pointer;
+
+  &:hover {
+    color: var(--lh-primary-color, #2B4C7C);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lh-primary-color, #2B4C7C);
+    outline-offset: 2px;
+  }
+}
+
+.lh-navbar__icon {
+  font-size: var(--lh-navbar-icon-size, 20px);
+  line-height: 1;
+}

@@ -77,6 +77,11 @@ export default {
   tag: {
     close: '关闭',
   },
+  // 轮播（新组件族批次 1）
+  carousel: {
+    prev: '上一页',
+    next: '下一页',
+  },
   // 徽章
   badge: {
     other: '其他',
@@ -114,6 +119,8 @@ export default {
     label: '颜色选择器',
     placeholder: '选择颜色',
     inputLabel: '颜色值',
+    hue: '色相',
+    alpha: '透明度',
   },
   // 标签输入
   inputTag: {
@@ -284,8 +291,30 @@ export default {
   anchor: {
     label: '锚点导航',
   },
+  // 统计图
+  chart: {
+    empty: '暂无数据',
+    ariaLabel: '统计图',
+    loading: '加载中',
+  },
 
   // 无障碍文案（aria-label / 读屏播报用，供各 UI 层经 t('ariaLabels.xxx') 取用）
+  // 滚动列表
+  list: {
+    finished: '没有更多了',
+    error: '加载失败，点击重试',
+  },
+  pullRefresh: {
+    pulling: '下拉即可刷新',
+    loosing: '释放即可刷新',
+    loading: '正在刷新…',
+    success: '刷新成功',
+  },
+  ellipsis: {
+    expand: '展开',
+    collapse: '收起',
+  },
+
   ariaLabels: {
     close: '关闭',
     expand: '展开',
@@ -346,5 +375,11 @@ export default {
     hue: '色相',
     alpha: '透明度',
     removeTag: '移除标签',
+    // 批次 4 新组件族（navbar 返回 / 公告栏 / 动作面板 / 条形码 / 标签栏项）
+    back: '返回',
+    announcement: '公告',
+    actionSheet: '动作面板',
+    barcode: '条形码',
+    tabbarItem: '第 {n} 项',
   },
 } as const;

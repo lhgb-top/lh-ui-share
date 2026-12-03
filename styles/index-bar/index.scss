@@ -1,0 +1,142 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 索引栏样式 — 侧锋点阵
+// ==============================
+
+$lh-index-bar-text-color: var(--lh-text-secondary, #8A8A8A) !default;
+$lh-index-bar-active-color: var(--lh-primary-color, #2B4C7C) !default;
+$lh-index-bar-anchor-color: var(--lh-text-primary, #1D2129) !default;
+$lh-index-bar-anchor-bg: var(--lh-index-bar-anchor-bg, var(--lh-bg-color-page, #F7F8FA)) !default;
+
+.lh-index-bar {
+  position: relative;
+  display: flex;
+  width: 100%;
+
+  // 滚动内容主区
+  &__content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  // 右侧字母侧栏
+  &__sidebar {
+    position: relative;
+    z-index: var(--lh-z-index-normal, 100);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: var(--lh-index-bar-sidebar-width, 28px);
+    gap: 2px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  // 索引项：方形命中区，小号字
+  &__index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 18px;
+    padding: 0 2px;
+    color: $lh-index-bar-text-color;
+    font-size: var(--lh-font-size-sm, 12px);
+    line-height: 1.4;
+    cursor: pointer;
+    transition: color var(--lh-transition-base, 0.2s) ease;
+
+    &:active {
+      background-color: var(--lh-index-bar-anchor-active-bg, var(--lh-border-color-base, #E5E6EB));
+    }
+  }
+
+  // 激活索引项：主色加粗
+  &__index--active {
+    color: $lh-index-bar-active-color;
+    font-weight: var(--lh-font-weight-medium, 600);
+  }
+
+  // 锚点分组容器（分组头 + 组内容的壳）
+  &__group {
+    display: block;
+    width: 100%;
+  }
+
+  // 分组组内容容器
+  &__group-body {
+    display: block;
+    width: 100%;
+  }
+
+  // 锚点分组头
+  &__anchor {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0 12px;
+    height: 30px;
+    color: $lh-index-bar-anchor-color;
+    background-color: $lh-index-bar-anchor-bg;
+    font-size: var(--lh-font-size-sm, 12px);
+    font-weight: var(--lh-font-weight-medium, 600);
+  }
+
+  // 吸顶态（web 端 sticky；三小程序端降级为普通分组头）
+  &--sticky &__anchor {
+    position: sticky;
+    top: var(--lh-index-bar-sticky-offset-top, 0px);
+    z-index: var(--lh-z-index-normal, 100);
+  }
+
+  // 吸顶激活态：主色
+  &__anchor--active {
+    color: $lh-index-bar-active-color;
+  }
+
+  // 分组普通条目
+  &__item {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: $lh-index-bar-anchor-color;
+    font-size: var(--lh-font-size-base, 14px);
+    border-bottom: 1px solid var(--lh-border-color-light, #E5E6EB);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  // 禁用条目：降低对比度
+  &__item--disabled {
+    color: $lh-index-bar-text-color;
+    cursor: not-allowed;
+  }
+
+  // 触摸选中的索引提示气泡（web 端可选大字提示）
+  &__toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: var(--lh-z-index-popup, 1000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: var(--lh-radius-medium, 8px);
+    background-color: var(--lh-index-bar-mask, rgba(0, 0, 0, 0.7));
+    color: #fff;
+    font-size: 20px;
+    font-weight: var(--lh-font-weight-medium, 600);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+}

@@ -83,6 +83,11 @@ export default {
   tag: {
     close: '閉じる',
   },
+  // カルーセル
+  carousel: {
+    prev: '前へ',
+    next: '次へ',
+  },
   // バッジ
   badge: {
     other: 'その他',
@@ -120,6 +125,8 @@ export default {
     label: 'カラーピッカー',
     placeholder: '色を選択',
     inputLabel: '色値',
+    hue: '色相',
+    alpha: '透明度',
   },
   // 标签输入
   inputTag: {
@@ -290,8 +297,30 @@ export default {
   anchor: {
     label: 'アンカーナビゲーション',
   },
+  // チャート
+  chart: {
+    empty: 'データなし',
+    ariaLabel: 'チャート',
+    loading: '読み込み中',
+  },
 
   // アクセシビリティラベル（aria-label / スクリーンリーダー読み上げ用、各 UI 層が t('ariaLabels.xxx') で参照）
+  // 滚动列表
+  list: {
+    finished: 'これ以上ありません',
+    error: '読み込みに失敗しました。タップして再試行',
+  },
+  pullRefresh: {
+    pulling: '下に引いて更新',
+    loosing: '離して更新',
+    loading: '更新中…',
+    success: '更新しました',
+  },
+  ellipsis: {
+    expand: '展開',
+    collapse: '折りたたむ',
+  },
+
   ariaLabels: {
     close: '閉じる',
     expand: '展開',
@@ -352,5 +381,10 @@ export default {
     hue: '色相',
     alpha: '不透明度',
     removeTag: 'タグを削除',
+    back: '戻る',
+    announcement: 'お知らせ',
+    actionSheet: 'アクションシート',
+    barcode: 'バーコード',
+    tabbarItem: '第 {n} 項',
   },
 } as const;

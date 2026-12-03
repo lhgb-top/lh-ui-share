@@ -1,5 +1,116 @@
 # @lh-ui/share
 
+## 0.6.0
+
+### Minor Changes
+
+- 新增 `core/{navbar,tabbar,action-sheet,notice-bar,barcode}` 五件纯逻辑（批次 4 移动导航与编码族）+ 对应 `styles/` 与 locales ariaLabels 五键（10 语言镜像）：
+
+  - **navbar**：`resolveNavbarProps`（placeholder 默认跟随 fixed）、`hasNavbarLeft/Right` 侧位存在性判定、`getNavbarClassNames`（--fixed/--borderless）、`getNavbarAria`；与原生血脉 D17 navbar 契约对齐（title / leftText+leftIcon / rightText+rightIcon / bordered）
+  - **tabbar**：`clampTabbarIndex` 激活下标钳制、`formatTabbarBadge`（数字 >99 → 99+、true/未传+dot → 圆点标记）、`getTabbarItemClassNames/--active/--disabled`、`getTabbarItemAria`（「当前{text}，第 n 项」）、`tabbarPlaceholderHeight`；不集成路由（DEV-F1 先例，只抛 select）
+  - **action-sheet**：`groupActionSheetItems` 相邻同 key 分组（组间分隔线）、`isActionSheetItemEnabled` 禁用语义、`canCloseActionSheet`（maskClick/escape，对齐 dialog canClose 口径）、`showActionSheetCancel`（空串隐藏）、`--visible/--safe-area` 类名
+  - **notice-bar**：`splitNoticeLines` 多行拆分滤空、`shouldRollNotice`（mode=none 或未溢出不滚）、`noticeRollDurationMs`（时长 = (内容宽+容器宽)/速率，向上取整，0 除守卫）、`noticeLoopText` 无缝循环复制（含 `\u00A0` 间隔）、--rollable/--closeable 类名
+  - **barcode**：CODE128（A/B/C 子集自动择优 + 起始符 103/104/105、切换 99/100/101、加权和 mod 103 校验位、终止符 13 模块；Set A 控制字符 0-31 → 值 64-95）+ EAN-13（12 位补校验位 / 13 位校验失败抛错、L/G/R 三表 + 首位奇偶结构、三段守护条）；`encodeBarcode` 统一入口（含静区）+ `barcodeToSvgPath` / `drawBarcodeToCanvas` / `countBarcodeDarkModules` 渲染收口（与 qrcode 同构）；单测 31 例，encodeCode128 非法输入前置守卫防死循环
+  - 与两个公开参考实现逐模块位交叉验证：jsbarcode@3.11.6（npm tarball cache）**29 组全绿**（21 CODE128 + 8 EAN13）；校验位加权口径另经 zint-wasm（Zint C 库）SVG 模块位互证；长期对照脚本沉淀 `scripts/crosscheck-barcode.cjs`
+
+- 新增 `core/circle-progress` 纯逻辑：环几何换算（`getCircleRadius` / `getCircleCircumference` / `getCircleDashArray` / `getCircleRotation` / `getStartRadians` / `percentToSweepAngle`）、SVG 弧线 path（`getArcPath`）、颜色归一（`resolveCircleColors` 支持单色与渐变色组）、文案（`formatCircleText`）、类名与无障碍（`getCircleProgressClassNames` / `getCircleProgressAria`，复用 progress 的 `clampPercent` / `formatPercentText` / `getProgressAria` 同源口径），以及 canvas 2d 绘制收口（`drawCircleTrack` / `drawCircleArc`，供 web 与三小程序端同构消费）；与 `styles/circle-progress`（BEM `lh-circle-progress`，SVG `__svg/__track/__arc/__text` + `--no-text`，轨道走 `--lh-bg-color-disabled` 令牌）。
+- 新增 Countdown 组件 core 与样式（新组件族批次 3 打样，全血脉首件）：
+
+  - **core**（`src/core/countdown/`）：`splitDuration`（时长拆分，负值/非法值归零）、
+    `parseCountdownFormat`（令牌 DD/HH/mm/ss/S 长令牌优先解析，未识别字符并入字面量段）、
+    `formatCountdown`（无 DD 时 HH 承载总小时数可超 24、S 毫秒三位补零）、
+    `computeRemaining`（墙钟差值 + 钳制 ≥0，后台切换不漂移）、
+    `getCountdownClassNames` / `getCountdownAria`（role=timer + 可达名称兜底格式化文案）
+  - **styles**（`styles/countdown/`）：tabular-nums 等宽数字防抖版，令牌段
+    `__value` / 分隔字面量段 `__sep`，禁用态灰化，focus-ring mixin 接入
+  - 单测 `tests/unit/core/countdown.spec.ts` 6 例全绿；各 UI 库（plus / vue2 / react /
+    uniapp / wxapp）已按各自流水线接线（见各仓 changeset）
+
+- 新增 `core/ellipsis` 纯逻辑（`clampEllipsisRows` / `normalizeEllipsisPosition` / `resolveEllipsisExpanded` / `truncateMiddle` / `truncateEnd` / `shouldRenderEllipsisAction` / `getEllipsisClassNames` / `getEllipsisClampStyle`——`--lh-ellipsis-rows` CSS 变量 / `getEllipsisAria`）与 `styles/ellipsis`（BEM `lh-ellipsis`，`__text` 走 `-webkit-line-clamp: var(--lh-ellipsis-rows)`，`--middle` 单行 JS 截断、`--expanded` 释放截断、`__action`）。十语言包新增 `ellipsis.expand` / `ellipsis.collapse` 键。
+- 新增 `core/floating-panel` 纯逻辑：锚点几何（`anchorToPx` 数值/百分比混合换算、`normalizeAnchors` 升序去空回退默认 `[60, '40%']`）、吸附换算（`nearestAnchorIndex` 最近锚点并列取较低、`resolveSnapIndex` 松手吸附）、`clampPanelHeight` 高度钳制、`computeDragHeight` 拖拽中跟手换算（向下拖降低/向上拖升高）、`anchorHeightAt` 档位高度（越界守卫）、类名与无障碍（`getFloatingPanelClassNames` / `getContentDraggableClass` / `getFloatingPanelAria`）、`resolveFloatingPanelProps`（contentDraggable true / safeAreaInsetBottom true / disabled false 默认值补齐）；与 `styles/floating-panel`（BEM `lh-floating-panel`，fixed 底部面板 + `__header` 拖拽把手区 + `__handle` 指示条 + `__content` 滚动容器 + `--dragging` 关过渡 / `--disabled` / `--safe-area` 修饰）。
+- 新增 `core/highlight` 纯逻辑：`splitByKeywords`（关键词切分 → Segment[]，大小写归一、正则元字符转义、重叠词取最长匹配、非重叠扫描）、`normalizeKeywords`（去空去重 + 长度降序）、`truncateHighlightContent`（maxLength 截断追加省略号）、`countHighlightHits`、`getHighlightClassNames`（`lh-highlight` / `--plain` 修饰）、`getHighlightAria`、`resolveHighlightProps`，与 `styles/highlight`（BEM `lh-highlight`，`__mark` 走 `--lh-warning-color` 令牌的透明底加粗形态）。
+- 新增 `core/image-preview` 纯逻辑：下标换算（`resolveImagePreviewIndex` 循环取模回绕 / 非循环钳制）、`getPrevIndex` / `getNextIndex`（边界返回 -1）、`isPreviewOpen`（modelValue < 1 = 关闭态哨兵 `LH_IMAGE_PREVIEW_CLOSED`）、缩放钳制 `clampScale`、拖拽边界 `clampPan`（图片放大后不露边缘）、`getImagePreviewClassNames`（`lh-image-preview` + `--visible`）、`getImagePreviewIndexText`（「1 / 5」）、`getImagePreviewAria`、`resolveImagePreviewProps`（images 去空字符串化 + 默认值补齐：loop/showIndex/swipeDuration 300/closeOnPressOverlay/showClose/minZoom 1/maxZoom 3）；与 `styles/image-preview`（BEM `lh-image-preview`，遮罩 `__overlay`、手势载体 `__wrapper`、`__image`、`__index`、`__close`、桌面翻页 `__nav--prev/next` + 窄屏手势接管）。
+- 新增 `core/index-bar` 索引栏纯函数（新组件族批次 1 收尾件）：
+
+  - `resolveActiveIndex(groups, scrollTop, stickyOffsetTop)` scroll-spy 激活
+    分组换算（吸顶偏移计入阈值）
+  - `hitIndexBar(indexList, y, rect)` 触摸侧栏换算命中索引（越界 / 零高度 /
+    空表返回 null，端侧保留上一命中）
+  - `normalizeIndexList`（未传走 A-Z 26 项，空数组保留渲染无侧栏）、
+    `isActiveIndex`、`getIndexBarClassNames` / `getIndexBarItemClassNames` /
+    `getIndexBarAnchorClassNames`、`getIndexBarAria`
+  - 配套 `styles/index-bar/`（侧栏 / 索引项 / 分组头吸顶 / 条目 / 提示气泡，
+    令牌 `--lh-index-bar-sidebar-width` 等）
+  - core 单测 25 例（core 单测唯一一份）
+
+- 新增 `core/qrcode` **自研纯 JS QR 编码器**（零第三方依赖，版本 1-40 全支持、四纠错级别、8 掩码惩罚择优、Reed-Solomon over GF(256)、UTF-8 字节模式、格式/版本信息 BCH）：`encodeQrcode`（矩阵主入口）、`getQrcodeByteCapacity` / `recommendQrcodeVersion`（容量换算，ISO 表口径）、`normalizeQrcodeLevel/Version/Mask`、`utf8EncodeQrcode`（无 TextEncoder 环境可用）、`qrcodeToSvgPath`（web 三端 SVG 渲染）、`drawQrcodeToCanvas`（三小程序端 canvas 消费）、`countQrcodeDarkModules`；与 `styles/qrcode`（BEM `lh-qrcode`，`__svg/__canvas/__img`，尺寸由 `--lh-qrcode-size` 变量驱动，默认 120px）。编码器已与两个公开参考实现（Project Nayuki MIT / qrcode-generator MIT）逐模块交叉验证：28 组 v1-v16 矩阵 + 4 组高版本（至 v36）全部位级一致，含多块交织与多对齐场景。
+
+  > 参考来源仅用于验证与表格核对（ECC 码字表/块数表、对齐位置公式取 ISO/IEC 18004 附录），实现为本仓自研。
+
+- 新增 `core/search` 纯函数 + `styles/search` 样式源（新组件族批次 1 第三件）：
+
+  - **core**：`createSearchThrottle`（trailing 防抖合并，push/flush/cancel）、
+    `isSearchSubmitKey`（Enter 判定）、`clampSearchValue`（复用 input 的
+    clampString）、`getSearchClassNames`（形状 / 聚焦 / 禁用 / 只读修饰）、
+    `shouldShowSearchClear`（clearable + 有值 + 可交互）、`shouldShowSearchCancel`
+    （非空文案才渲染）、`getSearchAria`（label > placeholder > 值兜底）
+  - **styles**：`styles/search/index.scss`（BEM lh-search：prefix / input /
+    clear / action 四区 + round/square 形状 + 聚焦/禁用/只读修饰 + focus-ring）
+  - core 单测 13 例（防抖合并 / flush / cancel / 非法窗口回退 / 派生纯函数）
+
+- 新增 `core/signature` 纯逻辑：笔迹平滑（`drawSmoothSegment` / `drawStroke` 二次贝塞尔插值 + 点重采样 `dedupePoints` 去抖动）、`drawSignatureGuideline`（画布 2/3 处基准虚线）、`isCanvasBlank`（像素空白判定，支持背景色参照）、快照操作（`pushStroke` / `undoStroke` / `isSnapshotEmpty` / `redrawSnapshot`，undo 与跨端重绘）、`toSignaturePoint`（事件坐标 → 画布坐标系换算，供各端触控映射收口）；与 `styles/signature`（BEM `lh-signature`，`__canvas`、`__placeholder` 空态文案、`--disabled` / `--eraser` 修饰，touch-action:none）。
+- 新增 `core/watermark` 水印纯函数（新组件族批次 2 首件）：
+
+  - `splitWatermarkLines`（多行拆分）、`estimateWatermarkTextSize`
+    （无 canvas 场景的文本尺寸估算，字符宽度比 0.62 / 行高比 1.5）
+  - `computeWatermarkTile`（内容尺寸 + gap → 平铺 tile 尺寸与
+    background-size/position，1px 下限）
+  - `shouldRenderWatermark`（disabled / 内容双缺判定）、
+    `getWatermarkClassNames` / `getWatermarkLayerClassNames` /
+    `getWatermarkLayerStyle` / `getWatermarkFont`、`LH_WATERMARK_DEFAULTS`
+  - 新增 `layoutWatermarkCells`：容器尺寸 + tile → 覆盖网格单元位置列表
+    （uniapp / wxapp / alipay 端 CSS 网格平铺形态的真源，平台差异登记）
+  - 配套 `styles/watermark/`（平铺层 / 网格单元 / 单元文本 / 图片）
+  - core 单测 17 例
+
+- ### 新增 core/chart：跨端统计图纯函数底座
+
+  框架无关的图表计算层（`src/core/chart/`），几何产出同时服务 web 端 SVG
+  渲染与各端 canvas 渲染（render.ts 另提供 createElementNS 的命令式渲染
+  引擎，createChart(container, options) 即 ECharts 式薄 API）：
+
+  - **数据契约**：`LhChartData { labels, series[] }`（uCharts 同构形态）；
+    `normalizeSeries` 清洗（NaN→0、长度按类目对齐、空系列过滤、originIndex
+    保色位稳定）。
+  - **刻度**：d3 同款 nice-number 步长（1/2/5×10ⁿ）；`niceScale` /
+    `createLinearScale` / `getChartScale`；柱状 / 面积强制含 0 基线。
+  - **几何**：`getBarGeometry`（分组并排、正负值锚 0 基线）、
+    `getStackedBarGeometry`（类目单柱逐层累加）、`getLineGeometry`（折线 /
+    单调三次贝塞尔平滑，Fritsch–Carlson 防过冲；pathLength 供描画动画）、
+    `getAreaGeometry` / `getStackedAreaGeometry`（面积带向 0 基线垂落闭合、
+    堆叠层顶线=下层底线）、`getPieGeometry`（pie / donut 复用，12 点方向
+    起笔顺时针，单扇区 100% 退化为整圆路径）。几何体 `path` 字段为 SVG
+    path 字符串——canvas 端经 Path2D 直接消费，与 web SVG 同源。
+  - **命中检测**：`hitTestBar` / `hitTestLine` / `hitTestPie`（极坐标环带
+    镂空），触摸 / 悬浮 tooltip 的纯函数前置。
+  - **色板令牌**：`--lh-chart-series-1…6`（+ axis / grid / tooltip / legend /
+    empty 系列令牌，明色 / 暗色双写），`getChartPalette` 返回 token 字符串——
+    颜色解析交给 CSS 级联，明暗主题与预设自动联动。
+  - **类型常量**：`LH_CHART_TYPE_CONST`（bar / line / area / pie / donut）、
+    `LH_CHART_DONUT_INNER_RATIO`。
+  - **其他**：`formatChartValue`（两位去尾防浮点噪声）、`isChartEmpty`、
+    `getChartClassNames`、`getChartAria`。
+  - **locale**：新增 `chart.empty` / `chart.ariaLabel` / `chart.loading`（十语言包同步；引擎本身不引 locales，文案由各端 UI 层经 `createChart` options 传入）。
+
+### Patch Changes
+
+- f57167f: styles/color-picker 补 `.lh-color-picker__clear` 清除按钮段（clearable 且已有值时的触发器内清除钮，与 autocomplete__clear 同风格：圆形透明底 + 次要色 hover 加深）。此前 plus 的 SFC 引用了该类但样式源缺失，按钮裸奔；uniapp 端 color-picker 组件落地（对齐 plus 同构契约）同样需要。
+- f57167f: docs 站补齐 7 个组件的共享层文档页：autocomplete / color-picker / input-tag / mentions（表单）、link / text（基础）、result（反馈），每页 9 语言全量镜像（根目录中文真源 + en/zh-TW/ja/ko/es/ar/fr/ru 八镜像，共 63 个 mdx），astro.config.mjs sidebar 同步登记 7 条目（含 9 语言 translations）。页面内容对齐 src/core 真源：函数表、类型定义、aria 属性包语义、FnPlayground 演示。
+- 移除 `core/highlight/logic.ts` 中未被使用的私有函数 `escapeRegExp`
+  （切分算法改用 `startsWith` 字面量匹配后遗留的死代码，被 react 仓
+  typecheck 的 noUnusedLocals 门禁拦截）。无 API 与行为变化。
+- f57167f: locales 十语言包为 autocomplete / mentions 补 `label` 键（各语言译文），供 uniapp 端组件的 aria-label 取值（`lhlocale.t('autocomplete.label', ...)`）；此前 0.5.0 批次漏了这两个可达性名称键，uniapp 的 locale 键门禁会报缺键回退。
+
 ## 0.5.0
 
 ### Minor Changes

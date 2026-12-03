@@ -198,6 +198,12 @@ $lh-calendar-border: $lh-border-color-lighter !default;
 $lh-affix-z-index: 900 !default;
 $lh-backtop-z-index: 900 !default;
 
+// ——— 批次 1 补登记：IndexBar 索引栏 ———
+// 锚点提示气泡背景与索引项按压态（此前误引未注册的 --lh-fill-color-* / --lh-mask-color）
+$lh-index-bar-anchor-bg: $lh-bg-color-page !default;
+$lh-index-bar-anchor-active-bg: $lh-border-color-base !default;
+$lh-index-bar-mask: rgba(0, 0, 0, 0.7) !default;
+
 // ——— Wave F：Menu 导航菜单 ———
 $lh-menu-bg: $lh-bg-color !default;
 $lh-menu-padding: 8px !default;
@@ -256,6 +262,23 @@ $lh-upload-trigger-padding: 24px !default;
 
 // ——— Wave F：Anchor 锚点 ———
 $lh-anchor-color: $lh-text-regular !default;
+
+// ——— Wave G：Chart 统计图 ———
+// 分类色板：手工配色，五套预设主题下均保持稳定（暗色在 var-dark 中整体提亮）
+$lh-chart-series-1: #2B4C7C !default;
+$lh-chart-series-2: #5B8C5A !default;
+$lh-chart-series-3: #C4A35A !default;
+$lh-chart-series-4: #B23A3A !default;
+$lh-chart-series-5: #7A6AA8 !default;
+$lh-chart-series-6: #6E96A8 !default;
+$lh-chart-grid-color: $lh-border-color-lighter !default;
+$lh-chart-axis-color: $lh-text-secondary !default;
+$lh-chart-bar-radius: 2px !default;
+$lh-chart-tooltip-bg: $lh-bg-color !default;
+$lh-chart-tooltip-border: $lh-border-color-light !default;
+$lh-chart-tooltip-text: $lh-text-primary !default;
+$lh-chart-legend-color: $lh-text-regular !default;
+$lh-chart-empty-color: $lh-text-secondary !default;
 
 // ——— Control heights（表单控件统一高度令牌） ———
 // 语义为控件**外高**（border-box）：消费方须同时在控件根声明

@@ -1,0 +1,36 @@
+@use '../theme/common/index.scss' as *;
+
+// ==============================
+// 倒计时样式 — 滴漏刻度
+// ==============================
+
+.lh-countdown {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--lh-spacing-xs, 4px);
+  color: var(--lh-text-primary, #2C2C2C);
+  font-size: var(--lh-font-size-base, 14px);
+  font-variant-numeric: tabular-nums; // 数字等宽，跳动不抖版
+  font-family: var(--lh-font-family-mono, 'JetBrains Mono', Consolas, 'Courier New', monospace);
+
+  &--disabled {
+    color: var(--lh-text-disabled, #C8C8C8);
+    cursor: not-allowed;
+  }
+
+  // 令牌段（数值位）：等宽继承自根，无额外排版
+  &__value {
+    display: inline-block;
+    min-width: 1.2em;
+    text-align: center;
+  }
+
+  // 分隔字面量（如冒号）弱化显示：UI 层把字面量段包在 __sep 里
+  &__sep {
+    color: var(--lh-text-secondary, #8A8A8A);
+    padding: 0 1px;
+  }
+}
+
+/* 键盘焦点环：统一由 theme/common/a11y.scss 的 focus-ring 令牌驱动 */
+@include focus-ring('.lh-countdown');
